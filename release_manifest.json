@@ -1,0 +1,183 @@
+{
+  "package": "AeroSiteNet minimal submission",
+  "generated_utc": "2026-07-28T04:59:33.226266+00:00",
+  "file_count": 44,
+  "files": {
+    ".gitignore": {
+      "bytes": 66,
+      "sha256": "00b5cf43a1220ed4f713dceecc5eff76d50ed36da452fa4262779f728a927404"
+    },
+    "configs/flight.json": {
+      "bytes": 446,
+      "sha256": "93fa1b329c034a95936dbd8af8ae0b33c0c97b24ab949a7c5afe160b0f2aa682"
+    },
+    "configs/precip.json": {
+      "bytes": 444,
+      "sha256": "4d6b133196553164e36a49b3cff7f6cd29f325de56f3c9d7f7457bf4f0c27656"
+    },
+    "data/toy/core/awos/year=2020/airport=ZSHC/data.parquet": {
+      "bytes": 1569076,
+      "sha256": "eff98ad72a9b23a551c110e2b02d4268906179a857e3a9eeb73ebddda0cbbf41"
+    },
+    "data/toy/core/awos/year=2020/airport=ZSNJ/data.parquet": {
+      "bytes": 1524515,
+      "sha256": "d74b68635514d8852c7e027e5393e898e796f52803538e559abe49b26f1f4654"
+    },
+    "data/toy/core/awos/year=2020/airport=ZSOF/data.parquet": {
+      "bytes": 1477723,
+      "sha256": "d986a4ebde69e73f51738445c6f2bc3abe3a91a6fd7ebd81460fdb282126c7f4"
+    },
+    "data/toy/core/awos/year=2025/airport=ZSHC/data.parquet": {
+      "bytes": 1658659,
+      "sha256": "c58c7a76286959fa285651924c8b930d13084c724b1128cb4043ac11919aded7"
+    },
+    "data/toy/core/awos/year=2025/airport=ZSNJ/data.parquet": {
+      "bytes": 1619234,
+      "sha256": "cabae1a9d3531b82eeca93a84c0d7c5e65be28b7aebc093af57252635ba7581c"
+    },
+    "data/toy/core/awos/year=2025/airport=ZSOF/data.parquet": {
+      "bytes": 1570701,
+      "sha256": "2038ea598e17000057e5aed23451d01e2e9f7196fdf3f9269800c5ea39cd2b6e"
+    },
+    "data/toy/core/grib/records.parquet": {
+      "bytes": 13976,
+      "sha256": "2e0ffb537d405369019b641ccd48ee5284447c3e26c313a9e4f8b412bd771565"
+    },
+    "data/toy/core/grib/toy_fields.h5": {
+      "bytes": 2940008,
+      "sha256": "3bcdef77968402c9d81419ae1bd85f2e7982ea1ead124142a56845f49b4b1afd"
+    },
+    "data/toy/core/metar/year=2020/airport=ZSHC/data.parquet": {
+      "bytes": 67079,
+      "sha256": "a3a323a7f7bdf686bda71fbca97a92c82bf69b46834beb310818d4b047d116bc"
+    },
+    "data/toy/core/metar/year=2020/airport=ZSNJ/data.parquet": {
+      "bytes": 50160,
+      "sha256": "5c056b261e66a85291e7e04a5b9b4feade2e991736c7eba43a00738c6bd0124f"
+    },
+    "data/toy/core/metar/year=2020/airport=ZSOF/data.parquet": {
+      "bytes": 51397,
+      "sha256": "e401048472b4035f531c231e7944a3d7f7f4746bb0289b057b9a11ce02604a31"
+    },
+    "data/toy/core/metar/year=2025/airport=ZSHC/data.parquet": {
+      "bytes": 73123,
+      "sha256": "93b682a6fc8793691c5cda673cbd1ff06420b25f5d97a9cd46c4443d966d0264"
+    },
+    "data/toy/core/metar/year=2025/airport=ZSNJ/data.parquet": {
+      "bytes": 50809,
+      "sha256": "49248138739320d67624c39b57608ba09a66a24d45bdc6160e1e7b119297e6c0"
+    },
+    "data/toy/core/metar/year=2025/airport=ZSOF/data.parquet": {
+      "bytes": 51808,
+      "sha256": "799e5459efe98e3f1cf846bf3d17a997382ce75d8d2df612310a05fa5a58daa0"
+    },
+    "data/toy/manifest.json": {
+      "bytes": 4123,
+      "sha256": "443d25240a46f661cded467307945e75ef970da0a28d0a21f5d4fa559a5529c1"
+    },
+    "data/toy/metadata/airports.parquet": {
+      "bytes": 4976,
+      "sha256": "6a48c14db44aea9fc41b2b884103ab56eed1db1fcdd91fde02a46f6622599aff"
+    },
+    "data/toy/metadata/feature_schema.json": {
+      "bytes": 5049,
+      "sha256": "db42eb43e05044a3a40344702235aa82f2b074c4a151f85fb04f3fb08bfcb7db"
+    },
+    "data/toy/samples/anchors_base.parquet": {
+      "bytes": 21978,
+      "sha256": "11d42aaaf2aecfc3f3c153d7ed2f273783879e6ce2d6a6b39c8e2f8a1941ef5f"
+    },
+    "data/toy/samples/targets_6h_12h_24h.parquet": {
+      "bytes": 37358,
+      "sha256": "78138505df3fd771b33ec394785ba12a7e852c562adfa394e2d0bcf56ef66336"
+    },
+    "DATA_CARD.md": {
+      "bytes": 1297,
+      "sha256": "80c47b8fffb1a2048ce9e3ea0e1e0a851c857ad13fd4715b6c050aee2f744851"
+    },
+    "outputs/.gitkeep": {
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "README.md": {
+      "bytes": 3166,
+      "sha256": "c473f2132e1fba62ab6c8f199ff2a67365bcf0938e8774a5723d1ebb3855e61f"
+    },
+    "requirements.txt": {
+      "bytes": 70,
+      "sha256": "218f110ca8374e3e2619bf5a1fee8baf9c7fda83b65835f0ee0ab1c78b57bc43"
+    },
+    "run_toy.sh": {
+      "bytes": 560,
+      "sha256": "660e06dbdc0277d305a37f2c5b42f7e774e35a861b2caf14df0e89338543c3f5"
+    },
+    "scripts/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scripts/bootstrap.py": {
+      "bytes": 411,
+      "sha256": "941ff36c9597623bcd9e73217d1d1c97caae8ff506e957eb5bbb6966bfb48702"
+    },
+    "scripts/data/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scripts/data/torch_dataset.py": {
+      "bytes": 42705,
+      "sha256": "9d784f0eb6c1a6b2aac9223bb5f4806a078d77440fadcbfbfd269632c39e4e8b"
+    },
+    "scripts/features/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scripts/features/normalization.py": {
+      "bytes": 2095,
+      "sha256": "70eb05c18480fcad460802a756228ddf56d983aed4dd631ee5db154107498df2"
+    },
+    "scripts/features/schema.py": {
+      "bytes": 2035,
+      "sha256": "d7c694d3ca0e55e13768711aa21ed6df0f586559970c7bc97c826f3f7aa09ba1"
+    },
+    "scripts/metrics.py": {
+      "bytes": 1646,
+      "sha256": "e5163e95b3bf02ab84b90f9e0b9300a0cae3b178a7a53432f83a7e4b9f4f0fb0"
+    },
+    "scripts/models/__init__.py": {
+      "bytes": 141,
+      "sha256": "8cf8908df7a36f4b90e844f61db5b0328b0b48df85ca4857bf6f46c5fcaa640a"
+    },
+    "scripts/models/encoders.py": {
+      "bytes": 8790,
+      "sha256": "eec6780173174372f9b91f65423430201a82462da2119306337ff80e0cc4ec86"
+    },
+    "scripts/models/fusion.py": {
+      "bytes": 3716,
+      "sha256": "2b3b73b28826864cd91d7454d9997860f19e9fe2ab4f24042e44ae9c82c3dc07"
+    },
+    "scripts/models/multihorizon.py": {
+      "bytes": 13025,
+      "sha256": "7636d7e9ac9ce6d8142801ec470ffb0d61498c1abedd30e6388acc27932897cc"
+    },
+    "scripts/training/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scripts/training/train.py": {
+      "bytes": 45528,
+      "sha256": "d89d7cd20af345e079177450c5e0037ad420ea1ebe7807bf288c113964587e8c"
+    },
+    "tools/build_toy_dataset.py": {
+      "bytes": 13307,
+      "sha256": "97f571b4d6b4878a05b05dd4a50598fe33be3e0accec5e176d50b3bfa559831b"
+    },
+    "tools/package_release.py": {
+      "bytes": 2369,
+      "sha256": "d14b4f647f9daec1ff7b6669600ad745afae1174bf310b881a9f69a12bfb7024"
+    },
+    "tools/validate_release.py": {
+      "bytes": 3761,
+      "sha256": "a6fdcc6a7cabc5e63414da8a8df62e480d634c5ded1610c16d672ea8e9b3b453"
+    }
+  }
+}

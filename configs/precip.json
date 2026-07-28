@@ -1,0 +1,19 @@
+{
+  "task": "precip",
+  "history_window": "12h",
+  "horizons": [6, 12, 24],
+  "hidden_dim": 96,
+  "num_heads": 4,
+  "num_layers": 2,
+  "grib_patch_size": 15,
+  "learning_rate": 0.0003,
+  "dropout": 0.1,
+  "focal_gamma": 2.0,
+  "sampler_weight_power": 0.5,
+  "group_dro_ema": 0.05,
+  "group_dro_temperature": 5.0,
+  "group_dro_tau": 10.0,
+  "group_dro_strength": 0.75,
+  "group_dro_max_factor": 3.0,
+  "conditional_auxiliary_loss_weight": 0.5
+}
