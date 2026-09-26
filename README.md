@@ -1,39 +1,18 @@
-# AeroSiteNet Minimal Submission Package
-
-This directory is a self-contained, minimal implementation of the paper's main
-method. It was created alongside the research repository without changing the
-original source files.
-
-## Included
-
-- AeroSiteNet with Site--Background Conditional Fusion (SBCF).
-- Conditional task-semantic auxiliary heads.
-- Inverse-frequency rare-event sampling.
-- Reliability-Shrunk Group Robust Learning (RSGRL).
-- Flight and Precip task configurations.
-- A 12 MB toy dataset containing real AWOS, METAR, GRIB, airport metadata, and
-  6/12/24-hour labels.
-- Training, evaluation, checkpoint export, and release validation.
-
-## Excluded
-
-The package intentionally excludes hyperparameter searches, ablation runners,
-baseline implementations, cross-airport experiments, case studies, plotting
-code, generated reports, logs, and research checkpoints.
+# MIST Minimal Submission Package
 
 ## Layout
 
 ```text
-aerosite_submission/
+MIST_submission/
   configs/
     flight.json
     precip.json
   data/toy/
     metadata/
     samples/
-    core/awos/
-    core/metar/
-    core/grib/
+    Airportmist/awos/
+    Airportmist/metar/
+    Airportmist/grib/
     manifest.json
   scripts/
     data/torch_dataset.py
@@ -64,7 +43,7 @@ pip install -r requirements.txt
 python tools/validate_release.py
 ```
 
-The validator loads all three splits and executes one complete AeroSiteNet
+The validator loads all three splits and executes one complete MIST
 forward pass. Expected logit shapes are `[2, 3, 4]` for Flight and `[2, 3, 3]`
 for Precip.
 
@@ -89,12 +68,12 @@ not be compared with the paper tables.
 
 ## Full-data training
 
-Point `--root` to a complete preprocessed AeroSite dataset with the same storage
+Point `--root` to a complete preprocessed MIST dataset with the same storage
 contract:
 
 ```bash
 python scripts/training/train.py \
-  --root /path/to/AeroSite \
+  --root /path/to/MIST \
   --task precip \
   --epochs 50 \
   --batch-size 32 \
@@ -111,11 +90,11 @@ hyperparameters are encoded in `scripts/training/train.py` and documented in
 
 ## Rebuilding the toy data
 
-When the full AeroSite dataset is available in the parent research repository:
+When the full MIST dataset is available in the parent research repository:
 
 ```bash
 python tools/build_toy_dataset.py \
-  --source-root /path/to/full/AeroSite \
+  --source-root /path/to/full/MIST \
   --output-root data/toy
 ```
 
@@ -127,6 +106,6 @@ The builder reads but never modifies the full dataset.
 python tools/package_release.py
 ```
 
-This creates `../aerosite_submission.zip` together with
+This creates `../MIST_submission.zip` together with
 `release_manifest.json`. Runtime outputs, Python caches, and compiled bytecode
 are excluded automatically.

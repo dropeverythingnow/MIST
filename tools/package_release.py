@@ -12,13 +12,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ARCHIVE = ROOT.parent / "aerosite_submission.zip"
+DEFAULT_ARCHIVE = ROOT.parent / "MIST_submission.zip"
 
 
 def excluded(path: Path) -> bool:
     relative = path.relative_to(ROOT)
     return (
-        "__pycache__" in relative.parts
+        ".git" in relative.parts
+        or "__pycache__" in relative.parts
         or path.suffix in {".pyc", ".pyo"}
         or (relative.parts and relative.parts[0] == "outputs" and path.name != ".gitkeep")
         or path.name == "release_manifest.json"
@@ -42,7 +43,7 @@ def main() -> None:
         path for path in ROOT.rglob("*") if path.is_file() and not excluded(path)
     )
     manifest = {
-        "package": "AeroSiteNet minimal submission",
+        "package": "MIST minimal submission",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "file_count": len(files),
         "files": {

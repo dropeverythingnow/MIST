@@ -138,7 +138,7 @@ class SummerAirportWeatherDataset(TorchDataset):
         self.awos_feature_names = self._infer_awos_feature_names()
         self.metar_feature_names = self._infer_metar_feature_names()
         self._feature_schema_lookup = self._load_feature_schema()
-        self.grib_records = pd.read_parquet(self.root / "core" / "grib" / "records.parquet")
+        self.grib_records = pd.read_parquet(self.root / "Airportmist" / "grib" / "records.parquet")
         self._grib_record_lookup = {
             (
                 int(row.year),
@@ -221,7 +221,7 @@ class SummerAirportWeatherDataset(TorchDataset):
     def _load_awos_frame(self, year: int, airport_code: str) -> pd.DataFrame:
         key = (year, airport_code)
         if key not in self._awos_cache:
-            path = self.root / "core" / "awos" / f"year={year}" / f"airport={airport_code}" / "data.parquet"
+            path = self.root / "Airportmist" / "awos" / f"year={year}" / f"airport={airport_code}" / "data.parquet"
             frame = pd.read_parquet(path)
             frame["timestamp"] = pd.to_datetime(frame["timestamp"])
             self._awos_cache[key] = frame.sort_values("timestamp").set_index("timestamp")
@@ -230,7 +230,7 @@ class SummerAirportWeatherDataset(TorchDataset):
     def _load_metar_frame(self, year: int, airport_code: str) -> pd.DataFrame:
         key = (year, airport_code)
         if key not in self._metar_cache:
-            path = self.root / "core" / "metar" / f"year={year}" / f"airport={airport_code}" / "data.parquet"
+            path = self.root / "Airportmist" / "metar" / f"year={year}" / f"airport={airport_code}" / "data.parquet"
             frame = pd.read_parquet(path)
             missing_columns = sorted(REQUIRED_METAR_COLUMNS.difference(frame.columns))
             if missing_columns:
@@ -648,7 +648,7 @@ class SummerMultiHorizonWeatherDataset(SummerAirportWeatherDataset):
         self.awos_feature_names = self._infer_awos_feature_names()
         self.metar_feature_names = self._infer_metar_feature_names()
         self._feature_schema_lookup = self._load_feature_schema()
-        self.grib_records = pd.read_parquet(self.root / "core" / "grib" / "records.parquet")
+        self.grib_records = pd.read_parquet(self.root / "Airportmist" / "grib" / "records.parquet")
         self._grib_record_lookup = {
             (
                 int(row.year),

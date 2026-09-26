@@ -1,6 +1,6 @@
 {
-  "name": "AeroSite toy dataset",
-  "source": "real observations cropped from the full AeroSite dataset",
+  "name": "MIST toy dataset",
+  "source": "real observations cropped from the full MIST dataset",
   "airports": [
     "ZSHC",
     "ZSNJ",
@@ -64,59 +64,59 @@
   },
   "grib_records": 265,
   "files": {
-    "core/awos/year=2020/airport=ZSHC/data.parquet": {
+    "Airportmist/awos/year=2020/airport=ZSHC/data.parquet": {
       "bytes": 1569076,
       "sha256": "eff98ad72a9b23a551c110e2b02d4268906179a857e3a9eeb73ebddda0cbbf41"
     },
-    "core/awos/year=2020/airport=ZSNJ/data.parquet": {
+    "Airportmist/awos/year=2020/airport=ZSNJ/data.parquet": {
       "bytes": 1524515,
       "sha256": "d74b68635514d8852c7e027e5393e898e796f52803538e559abe49b26f1f4654"
     },
-    "core/awos/year=2020/airport=ZSOF/data.parquet": {
+    "Airportmist/awos/year=2020/airport=ZSOF/data.parquet": {
       "bytes": 1477723,
       "sha256": "d986a4ebde69e73f51738445c6f2bc3abe3a91a6fd7ebd81460fdb282126c7f4"
     },
-    "core/awos/year=2025/airport=ZSHC/data.parquet": {
+    "Airportmist/awos/year=2025/airport=ZSHC/data.parquet": {
       "bytes": 1658659,
       "sha256": "c58c7a76286959fa285651924c8b930d13084c724b1128cb4043ac11919aded7"
     },
-    "core/awos/year=2025/airport=ZSNJ/data.parquet": {
+    "Airportmist/awos/year=2025/airport=ZSNJ/data.parquet": {
       "bytes": 1619234,
       "sha256": "cabae1a9d3531b82eeca93a84c0d7c5e65be28b7aebc093af57252635ba7581c"
     },
-    "core/awos/year=2025/airport=ZSOF/data.parquet": {
+    "Airportmist/awos/year=2025/airport=ZSOF/data.parquet": {
       "bytes": 1570701,
       "sha256": "2038ea598e17000057e5aed23451d01e2e9f7196fdf3f9269800c5ea39cd2b6e"
     },
-    "core/grib/records.parquet": {
-      "bytes": 13976,
-      "sha256": "2e0ffb537d405369019b641ccd48ee5284447c3e26c313a9e4f8b412bd771565"
+    "Airportmist/grib/records.parquet": {
+      "bytes": 14025,
+      "sha256": "e5906c19ae588f12bd0286e56d6fab7249cf41046b9246e867399baec4524088"
     },
-    "core/grib/toy_fields.h5": {
+    "Airportmist/grib/toy_fields.h5": {
       "bytes": 2940008,
       "sha256": "3bcdef77968402c9d81419ae1bd85f2e7982ea1ead124142a56845f49b4b1afd"
     },
-    "core/metar/year=2020/airport=ZSHC/data.parquet": {
+    "Airportmist/metar/year=2020/airport=ZSHC/data.parquet": {
       "bytes": 67079,
       "sha256": "a3a323a7f7bdf686bda71fbca97a92c82bf69b46834beb310818d4b047d116bc"
     },
-    "core/metar/year=2020/airport=ZSNJ/data.parquet": {
+    "Airportmist/metar/year=2020/airport=ZSNJ/data.parquet": {
       "bytes": 50160,
       "sha256": "5c056b261e66a85291e7e04a5b9b4feade2e991736c7eba43a00738c6bd0124f"
     },
-    "core/metar/year=2020/airport=ZSOF/data.parquet": {
+    "Airportmist/metar/year=2020/airport=ZSOF/data.parquet": {
       "bytes": 51397,
       "sha256": "e401048472b4035f531c231e7944a3d7f7f4746bb0289b057b9a11ce02604a31"
     },
-    "core/metar/year=2025/airport=ZSHC/data.parquet": {
+    "Airportmist/metar/year=2025/airport=ZSHC/data.parquet": {
       "bytes": 73123,
       "sha256": "93b682a6fc8793691c5cda673cbd1ff06420b25f5d97a9cd46c4443d966d0264"
     },
-    "core/metar/year=2025/airport=ZSNJ/data.parquet": {
+    "Airportmist/metar/year=2025/airport=ZSNJ/data.parquet": {
       "bytes": 50809,
       "sha256": "49248138739320d67624c39b57608ba09a66a24d45bdc6160e1e7b119297e6c0"
     },
-    "core/metar/year=2025/airport=ZSOF/data.parquet": {
+    "Airportmist/metar/year=2025/airport=ZSOF/data.parquet": {
       "bytes": 51808,
       "sha256": "799e5459efe98e3f1cf846bf3d17a997382ce75d8d2df612310a05fa5a58daa0"
     },

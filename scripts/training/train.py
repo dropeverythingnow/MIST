@@ -634,7 +634,7 @@ def default_output_path(root: Path, task: str) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Train the complete AeroSiteNet method on Flight or Precip."
+        description="Train the complete MIST method on Flight or Precip."
     )
     parser.add_argument("--root", default=str(ROOT / "data" / "toy"))
     parser.add_argument("--target-table", default="targets_6h_12h_24h.parquet")

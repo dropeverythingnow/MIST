@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a compact, real-data AeroSite example without changing the source data.
+"""Build a compact, real-data MIST example without changing the source data.
 
 The toy set keeps three geographically adjacent airports and stratifies anchors
 by the strongest Flight and Precip labels observed over 6/12/24 h. AWOS and
@@ -124,7 +124,7 @@ def slice_station_data(
     for (year, airport), group in anchors.groupby(["year", "airport_code"]):
         source_path = (
             source
-            / "core"
+            / "Airportmist"
             / modality
             / f"year={int(year)}"
             / f"airport={airport}"
@@ -141,7 +141,7 @@ def slice_station_data(
                 keep |= (times > start) & (times <= anchor_time)
         destination = (
             output
-            / "core"
+            / "Airportmist"
             / modality
             / f"year={int(year)}"
             / f"airport={airport}"
@@ -152,7 +152,7 @@ def slice_station_data(
 
 
 def _matching_grib_records(source: Path, anchors: pd.DataFrame) -> pd.DataFrame:
-    records = pd.read_parquet(source / "core" / "grib" / "records.parquet")
+    records = pd.read_parquet(source / "Airportmist" / "grib" / "records.parquet")
     keys = anchors[
         ["year", "grib_init_time", "grib_valid_time", "grib_lead_hours"]
     ].drop_duplicates()
@@ -198,7 +198,7 @@ def crop_grib(
         cropped_latitudes = first["latitudes"][lat_start:lat_end]
         cropped_longitudes = first["longitudes"][lon_start:lon_end]
 
-    destination = output / "core" / "grib" / "toy_fields.h5"
+    destination = output / "Airportmist" / "grib" / "toy_fields.h5"
     destination.parent.mkdir(parents=True, exist_ok=True)
     n = len(matched)
     f = len(feature_names)
@@ -238,9 +238,9 @@ def crop_grib(
 
     output_records = matched.copy().reset_index(drop=True)
     output_records["record_id"] = np.arange(len(output_records), dtype=np.int32)
-    output_records["h5_path"] = "core/grib/toy_fields.h5"
+    output_records["h5_path"] = "Airportmist/grib/toy_fields.h5"
     output_records.to_parquet(
-        output / "core" / "grib" / "records.parquet", index=False
+        output / "Airportmist" / "grib" / "records.parquet", index=False
     )
     return output_records
 
@@ -275,8 +275,8 @@ def write_manifest(
         }
     files = sorted(path for path in output.rglob("*") if path.is_file())
     manifest = {
-        "name": "AeroSite toy dataset",
-        "source": "real observations cropped from the full AeroSite dataset",
+        "name": "MIST toy dataset",
+        "source": "real observations cropped from the full MIST dataset",
         "airports": list(AIRPORTS),
         "horizons_hours": list(HORIZONS),
         "history_window": str(HISTORY),
@@ -306,7 +306,7 @@ def main() -> None:
         "--source-root",
         type=Path,
         default=Path(__file__).resolve().parents[2],
-        help="Root of the complete AeroSite dataset.",
+        help="Root of the complete MIST dataset.",
     )
     parser.add_argument(
         "--output-root",

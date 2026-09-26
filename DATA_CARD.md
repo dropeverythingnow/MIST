@@ -1,7 +1,7 @@
-# AeroSite Toy Dataset
+# MIST Toy Dataset
 
 This package contains a compact executable example of the preprocessed
-AeroSite data contract. It is intended for code verification, API inspection,
+MIST data contract. It is intended for code verification, API inspection,
 and short training runs; it is not intended to reproduce the paper's reported
 scores.
 

@@ -1,4 +1,4 @@
-"""Core AeroSiteNet model components."""
+"""Core MIST model components."""
 
 from .multihorizon import StationGridMultiHorizonModel
 

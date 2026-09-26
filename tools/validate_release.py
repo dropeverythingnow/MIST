@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged toy data and run one AeroSiteNet forward pass."""
+"""Validate the packaged toy data and run one MIST forward pass."""
 
 from __future__ import annotations
 
