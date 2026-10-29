@@ -1,4 +1,4 @@
-# MIST Minimal Submission Package
+# MIST 
 
 ## Layout
 
