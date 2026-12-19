@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the packaged toy data and run one MIST forward pass."""
+"""Validate the packaged toy data and run one AeroGate forward pass."""
 
 from __future__ import annotations
 
@@ -17,7 +17,9 @@ RELEASE_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RELEASE_ROOT))
 
 from scripts.data.torch_dataset import SummerMultiHorizonWeatherDataset
-from scripts.models import StationGridMultiHorizonModel
+from scripts.models import AeroGate
+from scripts.training.train import evaluate, event_ap
+import numpy as np
 
 
 def verify_data_checksums(root: Path) -> int:
@@ -55,25 +57,18 @@ def main() -> None:
         train = datasets["train"]
         sample = train[0]
         batch = next(iter(DataLoader(train, batch_size=2, shuffle=False)))
-        model = StationGridMultiHorizonModel(
+        model = AeroGate(
+            dynamic_gate=True,
             awos_feature_dim=sample["awos_values"].shape[-1],
             metar_feature_dim=sample["metar_values"].shape[-1],
             grib_feature_dim=sample["grib_patch_values"].shape[0],
             grib_patch_size=sample["grib_patch_values"].shape[-1],
             airport_static_dim=sample["airport_static_features"].shape[-1],
             num_airports=train.num_airports,
-            horizons=[6, 12, 24],
-            type_vocab_size=train.feature_type_vocab_size,
-            source_vocab_size=train.source_vocab_size,
-            awos_station_indices=train.awos_station_feature_indices.tolist(),
-            metar_station_indices=train.metar_station_feature_indices.tolist(),
-            awos_wx_indices=train.awos_wx_feature_indices.tolist(),
-            metar_wx_indices=train.metar_wx_feature_indices.tolist(),
-            hidden_dim=32,
-            num_heads=4,
-            num_layers=1,
+            hidden_dim=48,
             dropout=0.1,
         )
+        model.eval()
         with torch.no_grad():
             output = model(
                 {
@@ -82,6 +77,9 @@ def main() -> None:
                     if torch.is_tensor(value)
                 }
             )
+        for task in ["flight", "precip"]:
+            values = output[f"{task}_logits"]
+            assert torch.isfinite(values).all()
         checks = {
             "verified_data_files": verified_files,
             "samples": {key: len(value) for key, value in datasets.items()},
@@ -94,6 +92,10 @@ def main() -> None:
         }
         assert checks["flight_logits_shape"] == [2, 3, 4]
         assert checks["precip_logits_shape"] == [2, 3, 3]
+        assert abs(event_ap(np.array([1,0,1]), np.array([.9,.9,.6])) - 7/12) < 1e-9
+        for task in ["flight", "precip"]:
+            metrics = evaluate(model, DataLoader([batch], batch_size=None), torch.device("cpu"), task=task)
+            assert any(k.endswith("_average_precision") for k in metrics)
         print(json.dumps(checks, indent=2))
     finally:
         for dataset in datasets.values():
@@ -102,3 +104,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

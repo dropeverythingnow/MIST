@@ -1,10 +1,12 @@
 {
   "task": "flight",
   "history_window": "12h",
-  "horizons": [6, 12, 24],
-  "hidden_dim": 96,
-  "num_heads": 4,
-  "num_layers": 2,
+  "horizons": [
+    6,
+    12,
+    24
+  ],
+  "hidden_dim": 48,
   "grib_patch_size": 15,
   "learning_rate": 0.0003,
   "dropout": 0.2,

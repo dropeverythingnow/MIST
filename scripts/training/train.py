@@ -27,7 +27,7 @@ ROOT = PROJECT_ROOT
 from scripts.data.torch_dataset import SummerMultiHorizonWeatherDataset
 from scripts.features.normalization import load_normalization_stats, save_normalization_stats
 from scripts.metrics import binary_event_metrics_np, macro_f1_np
-from scripts.models import StationGridMultiHorizonModel
+from scripts.models import AeroGate, MaskedAeroGate
 
 
 AUXILIARY_LOSS_WEIGHTS = {"flight": 0.25, "precip": 0.5}
@@ -324,6 +324,17 @@ class ReliabilityShrunkGroupDRO:
         }
 
 
+def event_ap(y, scores):
+    """Step integral over recall, grouping tied scores before evaluating precision."""
+    order = np.argsort(-scores, kind="stable")
+    truth, ranked = y[order], scores[order]
+    ends = np.flatnonzero(np.r_[ranked[1:] != ranked[:-1], True])
+    cumulative = np.cumsum(truth)[ends]
+    if not cumulative[-1]:
+        return 0.0
+    return float(np.dot(np.diff(np.r_[0, cumulative]), cumulative / (ends + 1)) / cumulative[-1])
+
+
 @torch.no_grad()
 def evaluate(
     model: torch.nn.Module,
@@ -358,6 +369,9 @@ def evaluate(
             if torch.is_tensor(value)
         }
         output = model(tensor_batch)
+        for name in tasks:
+            prob = output[f"{name}_logits"].softmax(-1)
+            buckets.setdefault(f"{name}_score", []).append(prob[..., 2:].sum(-1).cpu().numpy())
         buckets["airport_id"].append(tensor_batch["airport_id"].cpu().numpy())
         losses = []
         if "flight" in tasks:
@@ -402,6 +416,7 @@ def evaluate(
         y_pred = np.concatenate(buckets[f"{metric_task}_pred"], axis=0)
         y_persist = np.concatenate(buckets[f"{metric_task}_persist"], axis=0)
         valid = np.concatenate(buckets[f"{metric_task}_valid"], axis=0).astype(bool)
+        scores = np.concatenate(buckets[f"{metric_task}_score"])
         horizon_count = y_true.shape[1]
         acc_values = []
         f1_values = []
@@ -430,6 +445,9 @@ def evaluate(
             yt = y_true[mask, horizon_index]
             yp = y_pred[mask, horizon_index]
             pp = y_persist[mask, horizon_index]
+            key = f"{metric_task}_h{horizon_index}_{event_name}"
+            metrics[key + "_average_precision"] = event_ap(yt >= 2, scores[mask, horizon_index])
+            metrics[key + "_predicted_positive_rate"] = float((yp >= 2).mean())
             metrics[f"{metric_task}_h{horizon_index}_accuracy"] = float((yt == yp).mean())
             metrics[f"{metric_task}_h{horizon_index}_macro_f1"] = macro_f1_np(yt, yp, classes)
             metrics[f"{metric_task}_h{horizon_index}_persistence_accuracy"] = float((yt == pp).mean())
@@ -634,7 +652,7 @@ def default_output_path(root: Path, task: str) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Train the complete MIST method on Flight or Precip."
+        description="Train the AeroGate method on Flight or Precip."
     )
     parser.add_argument("--root", default=str(ROOT / "data" / "toy"))
     parser.add_argument("--target-table", default="targets_6h_12h_24h.parquet")
@@ -653,9 +671,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--early-stopping-patience", type=int, default=10)
     parser.add_argument("--early-stopping-min-delta", type=float, default=0.0)
-    parser.add_argument("--hidden-dim", type=int, default=96)
-    parser.add_argument("--num-heads", type=int, default=4)
-    parser.add_argument("--num-layers", type=int, default=2)
+    parser.add_argument("--hidden-dim", type=int, default=48)
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--prefetch-factor", type=int, default=2)
     parser.add_argument("--grib-patch-size", type=int, default=15)
@@ -663,6 +679,7 @@ def main() -> None:
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--output", default="")
     parser.add_argument("--checkpoint-output", default="")
+    parser.add_argument("--variant", choices=["full","local","regional","constant"], default="full")
     args = parser.parse_args()
     defaults = TASK_DEFAULTS[args.task]
     args.lr = defaults["lr"]
@@ -680,7 +697,7 @@ def main() -> None:
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(args.seed)
     if not args.output:
-        args.output = str(default_output_path(args.root, f"{args.task}_station_grid"))
+        args.output = str(default_output_path(args.root, f"{args.task}_aerogate_{args.variant}_{args.seed}"))
     device = torch.device(args.device)
 
     if args.normalization:
@@ -697,23 +714,18 @@ def main() -> None:
     try:
         sample = train_set[0]
         station_class_counts, station_class_count_info = compute_station_horizon_class_counts(train_set)
-        model = StationGridMultiHorizonModel(
+        masked = args.variant in ("local", "regional")
+        constructor = MaskedAeroGate if masked else AeroGate
+        model = constructor(
+            **({"modalities": args.variant} if masked else {}),
+            dynamic_gate=args.variant != "constant",
             awos_feature_dim=sample["awos_values"].shape[-1],
             metar_feature_dim=sample["metar_values"].shape[-1],
             grib_feature_dim=sample["grib_patch_values"].shape[0],
             grib_patch_size=sample["grib_patch_values"].shape[-1],
             airport_static_dim=sample["airport_static_features"].shape[-1],
             num_airports=train_set.num_airports,
-            horizons=args.horizons,
-            type_vocab_size=train_set.feature_type_vocab_size,
-            source_vocab_size=train_set.source_vocab_size,
-            awos_station_indices=train_set.awos_station_feature_indices.tolist(),
-            metar_station_indices=train_set.metar_station_feature_indices.tolist(),
-            awos_wx_indices=train_set.awos_wx_feature_indices.tolist(),
-            metar_wx_indices=train_set.metar_wx_feature_indices.tolist(),
             hidden_dim=args.hidden_dim,
-            num_heads=args.num_heads,
-            num_layers=args.num_layers,
             dropout=args.dropout,
         ).to(device)
         active_tasks = [args.task]
@@ -890,7 +902,7 @@ def main() -> None:
         result = {
             "config": {
                 "task": args.task,
-                "model": "station_grid",
+                "model": "AeroGate", "variant": args.variant,
                 "head_mode": "auxiliary",
                 "loss": args.loss,
                 "focal_gamma": args.focal_gamma,
@@ -907,8 +919,6 @@ def main() -> None:
                 "metar_nominal_interval": args.metar_nominal_interval,
                 "grib_patch_size": args.grib_patch_size,
                 "hidden_dim": args.hidden_dim,
-                "num_heads": args.num_heads,
-                "num_layers": args.num_layers,
                 "dropout": args.dropout,
                 "target_table": args.target_table,
                 "normalization": args.normalization,
